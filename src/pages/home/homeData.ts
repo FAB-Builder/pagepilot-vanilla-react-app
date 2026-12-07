@@ -12,7 +12,7 @@ const GROUPS: { title: string; blurb: string; routes: string[] }[] = [
   {
     title: 'Content & pages',
     blurb: 'Author pages in the visual editor and pull them into your app.',
-    routes: ['/pages', '/blocks', '/forms'],
+    routes: ['/pages', '/websites', '/social-card', '/blocks', '/forms'],
   },
   {
     title: 'Navigation',

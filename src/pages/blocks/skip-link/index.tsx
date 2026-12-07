@@ -54,8 +54,11 @@ export default function SkipLinkBlock() {
             this is a functional control, not a place for clever copy.
           </PropertyCard>
           <PropertyCard type="string" defaultValue="main-content">
-            <strong>Target ID</strong> — the <Code>id</Code> of the element to jump to. The block
-            links to <Code>#</Code> plus this value.
+            <strong>Target ID</strong> — the <Code>id</Code> of the section to jump to. Leave it as{' '}
+            <Code>main-content</Code> to skip to the page body. The block links to <Code>#</Code>{' '}
+            plus this value, and tidies what you type: a leading <Code>#</Code> is dropped, spaces
+            become hyphens and other symbols are removed, so <Code>#Main Content!</Code> becomes{' '}
+            <Code>Main-Content</Code>. If nothing is left, it falls back to <Code>main-content</Code>.
           </PropertyCard>
           <BlockCallout variant="warning" title="The target must actually exist">
             This is the one way to get the block wrong. If nothing on the page has that{' '}

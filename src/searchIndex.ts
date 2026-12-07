@@ -1,4 +1,6 @@
 ﻿import { navItems } from './navItems';
+import { WEBSITES_SECTIONS } from './pages/websites/sectionList';
+import { SOCIAL_CARD_SECTIONS } from './pages/social-card/sectionList';
 
 export interface SearchEntry {
   /** Full path to navigate to, including section hash where applicable. */
@@ -187,6 +189,7 @@ const SECTION_INDEX: Record<string, { id: string; label: string }[]> = {
     { id: 'schedule-api', label: 'Schedule API' },
     { id: 'live-upcoming', label: 'Live & Upcoming API' },
     { id: 'create', label: 'Creating a webinar' },
+    { id: 'platform', label: 'Platform & meeting link' },
     { id: 'video', label: 'Uploading a video' },
     { id: 'schedule', label: 'Scheduling' },
     { id: 'recurring', label: 'Recurring webinars' },
@@ -403,6 +406,13 @@ const SECTION_INDEX: Record<string, { id: string; label: string }[]> = {
     { id: 'spacing', label: 'Spacing' },
     { id: 'responsive', label: 'Per-device behaviour' },
   ],
+  '/blocks/social-card': [
+    { id: 'overview', label: 'Overview' },
+    { id: 'picking', label: 'Picking a card' },
+    { id: 'after-insert', label: 'After you insert it' },
+  ],
+  '/websites': WEBSITES_SECTIONS,
+  '/social-card': SOCIAL_CARD_SECTIONS,
   '/blocks/calendly': [
     { id: 'overview', label: 'Overview' },
     { id: 'url', label: 'Getting your booking URL' },
@@ -534,6 +544,8 @@ const MODULE_LABEL: Record<string, string> = {
   '/pages/ai-prompts': 'AI Prompts',
   '/context-help-menu': 'Context Help Menu',
   '/webinar': 'Webinar',
+  '/websites': 'Websites',
+  '/social-card': 'Social Cards',
   '/forms': 'Forms',
   '/app-banner': 'App Banner',
   '/blocks/heading': 'Heading',
@@ -570,6 +582,7 @@ const MODULE_LABEL: Record<string, string> = {
   '/blocks/forms-picker': 'Forms',
   '/blocks/demo-picker': 'Demo',
   '/blocks/app-banner-picker': 'App Banner',
+  '/blocks/social-card': 'Social Card',
   '/blocks/calendly': 'Calendly',
   '/blocks/timer': 'Timer',
   '/blocks/iframe': 'Iframe',

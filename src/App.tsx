@@ -16,6 +16,9 @@ import AiPrompts from './pages/pages/ai-prompts';
 import { PAGES_DEFAULT } from './pages/pages/subModules';
 import ContextHelpMenu from './pages/context-help-menu';
 import Menus from './pages/menus';
+import Websites from './pages/websites';
+import SocialCard from './pages/social-card';
+import SocialCardBlock from './pages/blocks/social-card';
 import Webinar from './pages/webinar';
 import Forms from './pages/forms';
 import Troubleshooting from './pages/Troubleshooting';
@@ -107,6 +110,8 @@ function App() {
         <Route path="pages/ai-prompts" element={<AiPrompts />} />
         <Route path="context-help-menu" element={<ContextHelpMenu />} />
         <Route path="menus" element={<Menus />} />
+        <Route path="websites" element={<Websites />} />
+        <Route path="social-card" element={<SocialCard />} />
         <Route path="webinar" element={<Webinar />} />
         <Route path="forms" element={<Forms />} />
         <Route path="troubleshooting" element={<Troubleshooting />} />
@@ -148,6 +153,7 @@ function App() {
         <Route path="blocks/forms-picker" element={<FormsPickerBlock />} />
         <Route path="blocks/demo-picker" element={<DemoPickerBlock />} />
         <Route path="blocks/app-banner-picker" element={<AppBannerPickerBlock />} />
+        <Route path="blocks/social-card" element={<SocialCardBlock />} />
         <Route path="blocks/calendly" element={<CalendlyBlock />} />
         <Route path="blocks/timer" element={<TimerBlock />} />
         <Route path="blocks/iframe" element={<IframeBlock />} />

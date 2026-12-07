@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from 'react';
-import { ToursIcon, DemosIcon, TooltipsIcon, PagesIcon, ContextHelpMenuIcon, WebinarIcon, FormsIcon, AppBannerIcon, BlocksIcon, MenusIcon, TroubleshootingIcon, GithubIcon } from './components/Icons';
+import { ToursIcon, DemosIcon, TooltipsIcon, PagesIcon, ContextHelpMenuIcon, WebinarIcon, FormsIcon, AppBannerIcon, BlocksIcon, MenusIcon, TroubleshootingIcon, GithubIcon, WebsitesIcon, SocialCardIcon } from './components/Icons';
 
 export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -39,6 +39,18 @@ export const navItems: NavItem[] = [
     label: 'Pages',
     description: 'Standalone page components — starting with the Lead Form that posts to the FabBuilder lead API.',
     icon: PagesIcon,
+  },
+  {
+    to: '/websites',
+    label: 'Websites',
+    description: 'Build a multi-page site with one menu, one footer and shared details, then publish every page in one step.',
+    icon: WebsitesIcon,
+  },
+  {
+    to: '/social-card',
+    label: 'Social Cards',
+    description: 'Digital business cards for your team. Each card gets its own link, QR code and full profile page.',
+    icon: SocialCardIcon,
   },
   {
     to: '/menus',

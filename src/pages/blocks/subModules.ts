@@ -45,6 +45,7 @@ const ENTRIES: SubModule[] = [
   { to: '/blocks/forms-picker', label: 'Forms' },
   { to: '/blocks/demo-picker', label: 'Demo' },
   { to: '/blocks/app-banner-picker', label: 'App Banner' },
+  { to: '/blocks/social-card', label: 'Social Card' },
   { to: '/blocks/calendly', label: 'Calendly' },
   { to: '/blocks/timer', label: 'Timer' },
   { to: '/blocks/iframe', label: 'Iframe' },

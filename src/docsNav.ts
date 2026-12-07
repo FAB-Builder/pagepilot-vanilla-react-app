@@ -9,7 +9,7 @@ const GROUPS: { label: string; paths: string[] }[] = [
   { label: 'Onboarding', paths: ['/tours', '/tooltips', '/demos', '/app-banner'] },
   {
     label: 'Content',
-    paths: ['/pages', '/menus', '/blocks', '/forms', '/webinar', '/context-help-menu'],
+    paths: ['/pages', '/websites', '/social-card', '/menus', '/blocks', '/forms', '/webinar', '/context-help-menu'],
   },
   { label: 'Resources', paths: ['/troubleshooting', '/swagger-docs'] },
 ];

@@ -11,6 +11,7 @@ const SECTIONS: DocSection[] = [
   { id: 'schedule-api',  label: 'Schedule API' },
   { id: 'live-upcoming', label: 'Live & Upcoming API' },
   { id: 'create',        label: 'Creating a webinar' },
+  { id: 'platform',      label: 'Platform & meeting link' },
   { id: 'video',         label: 'Uploading a video' },
   { id: 'schedule',      label: 'Scheduling' },
   { id: 'recurring',     label: 'Recurring webinars' },
@@ -95,7 +96,7 @@ export default function Webinar() {
           </p>
           <ol className="mt-3 space-y-2">
             <Step n={1}>Enter a <strong>Name</strong> — this is the title attendees see on the viewer page. Add an optional <strong>Description</strong> to give context about the session.</Step>
-            <Step n={2}>Add <strong>Speakers</strong> by selecting from your workspace users. Their names and avatars are displayed prominently on the viewer page.</Step>
+            <Step n={2}>Add one or more <strong>Speakers</strong>. Each speaker has a <strong>Name</strong> (required), an optional <strong>Designation</strong> such as their job title, and an optional <strong>Photo</strong>. Speakers are shown on the viewer page and can be edited later from the webinar view.</Step>
             <Step n={3}>Upload a <strong>Thumbnail</strong> image. It appears as cover art before the video begins and in social share previews.</Step>
           </ol>
           <p>The webinar opens in the editor at <Code>draft</Code> status. From there you attach the video, set the schedule, add timeline events, and configure registration.</p>
@@ -106,6 +107,15 @@ export default function Webinar() {
             <Code>ongoing</Code> — currently within the session window.{' '}
             <Code>previous</Code> — time has passed, available for on-demand replay.
           </Note>
+        </Section>
+
+        <Section id="platform" title="Platform & meeting link">
+          <p>Choose where the session runs with the <strong>Platform</strong> setting at the top of the webinar editor.</p>
+          <ul className="ml-4 list-disc space-y-1.5">
+            <li><strong>Recorded Webinar</strong> (default) — Page Pilot plays a video you upload, with timeline events on top. Everything from <em>Uploading a video</em> to <em>Viewer count</em> below applies to this platform.</li>
+            <li><strong>Zoom</strong> or <strong>Google Meet</strong> — the session runs on that service. Paste the session's <strong>meeting link</strong>; the webinar cannot be saved without it. The video upload area is hidden for these platforms.</li>
+          </ul>
+          <Note>Scheduling, recurrence, registration, tags and sharing work the same on every platform.</Note>
         </Section>
 
         <Section id="video" title="Uploading a video">
@@ -127,6 +137,7 @@ export default function Webinar() {
             replay via the share link.
           </p>
           <Note>All times are stored in UTC and displayed to each attendee in their local timezone automatically — no manual conversion needed.</Note>
+          <Note>For a Recorded Webinar, the scheduler warns you when the <strong>Duration</strong> (in minutes) is longer than the uploaded video, so the session does not end on a blank player.</Note>
         </Section>
 
         <Section id="recurring" title="Recurring webinars">
@@ -240,7 +251,7 @@ export default function Webinar() {
               <a href="https://pagepilot.fabbuilder.com/forms" target="_blank" rel="noreferrer"
                 className="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">
                 Page Pilot → Forms
-              </a>. The form URL is filled in automatically.
+              </a>. The form URL is filled in automatically. No form yet? Click <strong>Create form</strong> to build one in a dialog without leaving the editor, then use the refresh button beside the dropdown to load it.
             </Step>
             <Step n={2}>Save the webinar. Attendees who open the share link now see the registration form first. After submitting, they are taken directly into the session.</Step>
             <Step n={3}>

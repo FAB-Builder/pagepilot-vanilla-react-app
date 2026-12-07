@@ -64,6 +64,13 @@ export default function PaginationBlock() {
             (<Code>page</Code> by default), so a specific page can be linked to and survives a
             refresh.
           </PropertyCard>
+          <BlockCallout variant="tip" title="Page controls are real links">
+            Every page number and the prev/next/first/last controls are <Code>&lt;a href&gt;</Code>{' '}
+            links such as <Code>?page=3</Code>. Search engines can follow them to reach every page,
+            and visitors can open a page in a new tab with Ctrl/Cmd-click or a middle click. A
+            normal click still changes page in place. Page 1 links to the bare URL unless{' '}
+            <strong>Show ?page=1</strong> is on.
+          </BlockCallout>
           <PropertyCard type="boolean" defaultValue="true">
             <strong>Scroll to top on change</strong> — returns the visitor to the top of the grid
             when they change page, rather than leaving them mid-scroll.

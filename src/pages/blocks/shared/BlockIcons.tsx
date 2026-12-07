@@ -325,6 +325,13 @@ export const AppBannerBlockIcon = (p: IconProps) => (
   </svg>
 );
 
+export const SocialCardBlockIcon = (p: IconProps) => (
+  <StrokeIcon
+    {...p}
+    d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8.5 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM5.5 16.5c.6-1.3 1.7-2 3-2s2.4.7 3 2M14 10h4M14 13.5h3"
+  />
+);
+
 /** Stacked nav lines, matching the editor's `MenuPickerIcon`. */
 export const MenuPickerIcon = (p: IconProps) => (
   <StrokeIcon {...p} d="M4.5 12H14.5M4.5 7H19.5M4.5 17H19.5" />
@@ -366,6 +373,7 @@ export const BLOCK_ICONS: Record<string, ComponentType<IconProps>> = {
   '/blocks/forms-picker': FormsPickerIcon,
   '/blocks/demo-picker': DemoPickerIcon,
   '/blocks/app-banner-picker': AppBannerBlockIcon,
+  '/blocks/social-card': SocialCardBlockIcon,
   '/blocks/calendly': CalendlyIcon,
   '/blocks/timer': TimerIcon,
   '/blocks/iframe': IframeIcon,

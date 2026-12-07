@@ -15,7 +15,7 @@ const SECTIONS: DocSection[] = [
   { id: 'step-datetime-field', label: '6. Add date, time & date+time variables' },
   { id: 'step-repeat', label: '7. Add repeatable blocks' },
   { id: 'repeatable-containers', label: '8. Repeat across a grid/columns' },
-  { id: 'data-reference', label: '9. Data Reference (JSON / API / Menu / single field)' },
+  { id: 'data-reference', label: '9. Data Reference (JSON / API / Menu / Pages / single field)' },
   { id: 'default-values', label: '10. Default values' },
   { id: 'using-variables', label: '11. Filling in variables' },
   { id: 'auto-cleanup', label: '12. Variables & the canvas stay in sync' },
@@ -600,9 +600,9 @@ export default function TemplateVariables() {
               <Token>{'{{this.}}'}</Token> tokens, they become editable rows just like a normal
               array field.
             </Step>
-            <Step n={4} title="Repeat ×N → fill the remaining empty slots">
+            <Step n={4} title="Add Item → fill the remaining empty slots">
               Choose how many copies (capped at the number of empty slots) and click{' '}
-              <strong>Repeat</strong>. Page Pilot clones the first slot's design into the next empty
+              <strong>Add Item</strong>, below the list of items. Page Pilot clones the first slot's design into the next empty
               slots. Each copy is fully independent — its own text, its own values.
             </Step>
             <Step n={5} title="Style cell 1, then Sync Styles to Copies">
@@ -612,9 +612,9 @@ export default function TemplateVariables() {
             </Step>
           </Steps>
 
-          <Callout variant="warning" title="Repeat only fills empty slots">
-            Repeat never grows the container on its own. If every cell is already full, add more
-            cells or columns (in the Inspect tab) first, then Repeat again. When there are no empty
+          <Callout variant="warning" title="Add Item only fills empty slots">
+            Add Item never grows the container on its own. If every cell is already full, add more
+            cells or columns (in the Inspect tab) first, then click Add Item again. When there are no empty
             slots the panel tells you.
           </Callout>
           <Callout variant="tip" title="Sync carries styling only, never text">
@@ -626,7 +626,7 @@ export default function TemplateVariables() {
         </Section>
 
         {/* ---------------------------------------------------------------- */}
-        <Section id="data-reference" title="9. Data Reference — fill copies (or a single field) from JSON, an API, or a Menu">
+        <Section id="data-reference" title="9. Data Reference — fill copies (or a single field) from JSON, an API, a Menu, or your Pages">
           <p>
             When a field is repeatable, you don't have to type every copy by hand. The{' '}
             <strong>Data Reference</strong> section (at the top of a repeatable field in the
@@ -667,6 +667,14 @@ export default function TemplateVariables() {
                   </td>
                 </tr>
                 <tr>
+                  <td className="px-4 py-3 font-semibold text-ink">Through Pages</td>
+                  <td className="px-4 py-3">
+                    Pick a page group (or All pages). Each live page in it becomes one copy, and
+                    you choose which page field fills each sub-field. Built for blog and resource
+                    listings.
+                  </td>
+                </tr>
+                <tr>
                   <td className="px-4 py-3 font-semibold text-ink">Through Menu</td>
                   <td className="px-4 py-3">
                     Pick one of your Menus. Each menu item becomes one copy — item keys (name,
@@ -678,7 +686,7 @@ export default function TemplateVariables() {
           </div>
 
           <Callout variant="tip" title="The one rule all data sources share">
-            JSON, API, and Menu all need the same shape: an <strong>array of objects</strong> whose
+            JSON, API, Menu, and Pages all need the same shape: an <strong>array of objects</strong> whose
             keys match your field's row sub-field IDs. Click <strong>View reference</strong> in the
             Data Reference header to see an example built from <em>your</em> exact sub-fields — copy
             it as a starting point.
@@ -725,6 +733,21 @@ export default function TemplateVariables() {
               with the page, so reopening keeps the binding.
             </Step>
           </Steps>
+          <p>
+            Two optional paths help when the array is not at the top of the response:
+          </p>
+          <ul className="my-2 list-disc space-y-1.5 pl-5 text-sm text-slate-600">
+            <li>
+              <strong className="text-ink">Response path</strong> — dot-path to the array, for
+              example <Code>data.ALL.games</Code>. Leave it blank to auto-detect the common keys.
+            </li>
+            <li>
+              <strong className="text-ink">Item path</strong> — dot-path applied to each row when
+              the values sit one level deeper. For a response like{' '}
+              <Code>{'[{ "event": { … } }]'}</Code>, enter <Code>event</Code> so keys such as{' '}
+              <Code>nextStart</Code> map straight onto your sub-fields.
+            </li>
+          </ul>
           <Callout variant="warning" title="API notes">
             The endpoint must be reachable from the browser and allow{' '}
             <strong>CORS</strong>. If the response has no array of objects to map, Page Pilot tells
@@ -742,6 +765,35 @@ export default function TemplateVariables() {
               your matching sub-fields.
             </Step>
           </Steps>
+
+          <p className="mt-5 font-semibold text-ink">Through Pages, step by step</p>
+          <Steps>
+            <Step n={1} title="Set Data Reference source to Through Pages" />
+            <Step n={2} title="Pick a Page group">
+              The list shows the groups from your workspace settings, plus <strong>All pages</strong>.
+              Only <strong>live</strong> pages are listed, most recently published first, up to 100.
+            </Step>
+            <Step n={3} title="Check the Field mapping">
+              Each sub-field gets a page field: <Code>slug</Code>, <Code>name</Code>,{' '}
+              <Code>title</Code>, <Code>metaDescription</Code>, <Code>metaImageUrl</Code>,{' '}
+              <Code>thumbnailImage</Code>, <Code>heroImage</Code>, <Code>tags</Code>,{' '}
+              <Code>groups</Code>, <Code>createdAt</Code> or <Code>updatedAt</Code>. Page Pilot
+              guesses from the sub-field ID — <Code>image</Code> gets the thumbnail,{' '}
+              <Code>link</Code> gets the slug — so usually you only confirm it. Choose{' '}
+              <strong>— none —</strong> to leave a sub-field alone.
+            </Step>
+            <Step n={4} title="Click Fetch & Apply">
+              Only the mapped fields are requested, which keeps the request small. Turn on{' '}
+              <strong>Chips</strong> to show each tag or group as its own chip instead of one
+              comma-separated text.
+            </Step>
+          </Steps>
+
+          <Callout variant="info" title="Override edited copies">
+            When you apply data again, copies you have restyled keep their design by default and
+            only their values change. Turn on <strong>Override edited copies</strong> to rebuild
+            every copy from item 1 instead, discarding the per-copy design changes.
+          </Callout>
 
           <Callout variant="info" title="When there aren't enough cells">
             If your data has more items than the grid has cells, Page Pilot asks how to grow it —{' '}
@@ -774,10 +826,13 @@ export default function TemplateVariables() {
               (e.g. <Code>user.fullName</Code>) to point at it directly.
             </Step>
           </Steps>
-          <Callout variant="warning" title="This is a one-time fetch, not a live connection">
-            "Fetch &amp; Apply" writes the fetched values into your fields once, exactly as if you'd
-            typed them yourself. The page doesn't keep re-fetching at runtime — to refresh the
-            values, reopen the Data Reference section and click Fetch &amp; Apply again.
+          <Callout variant="info" title="Keeping API and Pages data fresh">
+            "Fetch &amp; Apply" writes the fetched values into your fields, exactly as if you'd
+            typed them yourself. To keep them current, set <strong>Auto refresh (minutes)</strong>{' '}
+            in the page's publish dialog or its page details (<Code>0</Code> = off). The published
+            page then re-fetches its API and Pages data every N minutes, and an open editor does
+            the same. Without it, click Fetch &amp; Apply again whenever you want new values. If a
+            source comes back empty, the grid is cleared rather than left showing old data.
           </Callout>
         </Section>
 

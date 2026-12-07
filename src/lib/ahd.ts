@@ -64,6 +64,15 @@ export const PAGEPILOT_GROUPS_URL = 'https://pagepilot.fabbuilder.com/configurat
  */
 export const PAGEPILOT_MENUS_URL = 'https://pagepilot.fabbuilder.com/menu';
 
+/** Page Pilot websites module — where multi-page sites are built and published. */
+export const PAGEPILOT_SITES_URL = 'https://pagepilot.fabbuilder.com/sites';
+
+/** Page Pilot social cards module — where digital business cards are made and shared. */
+export const PAGEPILOT_SOCIAL_CARD_URL = 'https://pagepilot.fabbuilder.com/social-card';
+
+/** Host every published Page Pilot page is served from: `https://{WORKSPACE_ID}.{host}/{slug}`. */
+export const PAGEPILOT_LIVE_HOST = 'emtrendz.com';
+
 /** Builds the Page Pilot content API base for a given workspace id. */
 export const pagePilotApiBase = (workspaceId: string) =>
   `${PAGEPILOT_API_HOST}/tenant/${workspaceId}`;

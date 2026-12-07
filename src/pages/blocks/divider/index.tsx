@@ -25,8 +25,8 @@ export default function DividerBlock() {
             Divider Block
           </h1>
           <p className="mt-3 text-lg leading-relaxed text-slate-600">
-            A horizontal rule for separating sections. Two settings — color and thickness — plus
-            the spacing around it.
+            A horizontal rule for separating sections. Three settings — color, style and
+            thickness — plus the spacing around it.
           </p>
         </header>
 
@@ -41,8 +41,13 @@ export default function DividerBlock() {
           <PropertyCard type="color" defaultValue="#CCCCCC">
             <strong>Color</strong> — the line color, with a hex readout beside the swatch.
           </PropertyCard>
+          <PropertyCard type="'solid' | 'dotted'" defaultValue="solid">
+            <strong>Style</strong> — a continuous line, or a row of round dots. Dots are one
+            thickness wide and one thickness apart, like a native dotted border, and the row is
+            spaced so the last dot is never cut off. A gradient line color works with both styles.
+          </PropertyCard>
           <PropertyCard type="number" defaultValue="1">
-            <strong>Thickness</strong> — line height in px.
+            <strong>Thickness</strong> — line height in px. A thicker dotted line gets bigger dots.
           </PropertyCard>
         </Section>
 
@@ -56,12 +61,12 @@ export default function DividerBlock() {
 
         <Section id="responsive" title="Per-device behaviour">
           <p>
-            Padding and margin can differ per device. Each device falls back to{' '}
+            Thickness, padding and margin can differ per device. Each device falls back to{' '}
             <strong>Desktop</strong> when unset; Tablet and Mobile are independent.
           </p>
           <BlockCallout title="Not per-device">
-            Line color and thickness are shared across devices — a divider looks the same
-            everywhere, only its spacing changes.
+            Line color and style are shared across devices — a divider looks the same everywhere,
+            only its thickness and spacing can change.
           </BlockCallout>
         </Section>
       </article>
