@@ -11,7 +11,7 @@ const GROUPS: { label: string; paths: string[] }[] = [
     label: 'Content',
     paths: ['/pages', '/websites', '/social-card', '/menus', '/blocks', '/forms', '/webinar', '/context-help-menu'],
   },
-  { label: 'Resources', paths: ['/troubleshooting', '/swagger-docs'] },
+  { label: 'Resources', paths: ['/troubleshooting', '/swagger-docs', '/personal-access-tokens'] },
 ];
 
 const grouped = new Set(GROUPS.flatMap((g) => g.paths));

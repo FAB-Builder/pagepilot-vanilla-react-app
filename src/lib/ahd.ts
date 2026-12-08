@@ -70,6 +70,9 @@ export const PAGEPILOT_SITES_URL = 'https://pagepilot.fabbuilder.com/sites';
 /** Page Pilot social cards module — where digital business cards are made and shared. */
 export const PAGEPILOT_SOCIAL_CARD_URL = 'https://pagepilot.fabbuilder.com/social-card';
 
+/** Page Pilot users module — where service accounts are created and their tokens generated. */
+export const PAGEPILOT_USERS_URL = 'https://pagepilot.fabbuilder.com/user';
+
 /** Host every published Page Pilot page is served from: `https://{WORKSPACE_ID}.{host}/{slug}`. */
 export const PAGEPILOT_LIVE_HOST = 'emtrendz.com';
 

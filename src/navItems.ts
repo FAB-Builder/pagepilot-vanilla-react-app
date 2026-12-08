@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from 'react';
-import { ToursIcon, DemosIcon, TooltipsIcon, PagesIcon, ContextHelpMenuIcon, WebinarIcon, FormsIcon, AppBannerIcon, BlocksIcon, MenusIcon, TroubleshootingIcon, GithubIcon, WebsitesIcon, SocialCardIcon } from './components/Icons';
+import { ToursIcon, DemosIcon, TooltipsIcon, PagesIcon, ContextHelpMenuIcon, WebinarIcon, FormsIcon, AppBannerIcon, BlocksIcon, MenusIcon, TroubleshootingIcon, GithubIcon, WebsitesIcon, SocialCardIcon, KeyIcon } from './components/Icons';
 
 export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -99,5 +99,11 @@ export const navItems: NavItem[] = [
     label: 'Create a Docs Site',
     description: 'Clone the template repo, hand its README to an LLM agent with three inputs, and it generates a full API docs site — menus, pages, live executors — against your PagePilot workspace.',
     icon: GithubIcon,
+  },
+  {
+    to: '/personal-access-tokens',
+    label: 'Personal Access Tokens',
+    description: 'Create a service account, generate a PAT for it, and call the Page Pilot API from scripts, CI jobs and AI agents.',
+    icon: KeyIcon,
   },
 ];

@@ -23,6 +23,7 @@ import Webinar from './pages/webinar';
 import Forms from './pages/forms';
 import Troubleshooting from './pages/Troubleshooting';
 import SwaggerDocs from './pages/swagger-docs';
+import PersonalAccessTokens from './pages/personal-access-tokens';
 import AppBanner from './pages/AppBanner';
 import ButtonBlock from './pages/blocks/button';
 import HeadingBlock from './pages/blocks/heading';
@@ -116,6 +117,7 @@ function App() {
         <Route path="forms" element={<Forms />} />
         <Route path="troubleshooting" element={<Troubleshooting />} />
         <Route path="swagger-docs" element={<SwaggerDocs />} />
+        <Route path="personal-access-tokens" element={<PersonalAccessTokens />} />
         <Route path="app-banner" element={<AppBanner />} />
         {/* Blocks module — redirects to its first sub-module */}
         <Route path="blocks" element={<Navigate to={BLOCKS_DEFAULT} replace />} />

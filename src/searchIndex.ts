@@ -1,6 +1,7 @@
 ﻿import { navItems } from './navItems';
 import { WEBSITES_SECTIONS } from './pages/websites/sectionList';
 import { SOCIAL_CARD_SECTIONS } from './pages/social-card/sectionList';
+import { PAT_SECTIONS } from './pages/personal-access-tokens/sectionList';
 
 export interface SearchEntry {
   /** Full path to navigate to, including section hash where applicable. */
@@ -413,6 +414,7 @@ const SECTION_INDEX: Record<string, { id: string; label: string }[]> = {
   ],
   '/websites': WEBSITES_SECTIONS,
   '/social-card': SOCIAL_CARD_SECTIONS,
+  '/personal-access-tokens': PAT_SECTIONS,
   '/blocks/calendly': [
     { id: 'overview', label: 'Overview' },
     { id: 'url', label: 'Getting your booking URL' },
@@ -546,6 +548,7 @@ const MODULE_LABEL: Record<string, string> = {
   '/webinar': 'Webinar',
   '/websites': 'Websites',
   '/social-card': 'Social Cards',
+  '/personal-access-tokens': 'Personal Access Tokens',
   '/forms': 'Forms',
   '/app-banner': 'App Banner',
   '/blocks/heading': 'Heading',
